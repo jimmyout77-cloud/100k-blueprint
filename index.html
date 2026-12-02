@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>100K BLUEPRINT</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#000;color:#fff;font-family:system-ui,sans-serif;padding:20px}
+.hero{text-align:center;padding:40px 20px;border:1px solid #00ff88;border-radius:20px;background:linear-gradient(180deg,#0a1a12,#000)}
+h1{font-size:42px;color:#00ff88;letter-spacing:-2px}h1 span{color:#fff}
+.btn{display:inline-block;margin-top:20px;padding:14px 28px;background:#00ff88;color:#000;font-weight:900;border-radius:999px;text-decoration:none}
+.grid{display:grid;gap:16px;margin:30px 0}
+.card{border:1px solid #222;border-radius:16px;padding:20px;cursor:pointer;background:#0a0a0a}
+.card.active{border-color:#00ff88;background:#0f1f16}
+.badge{font-size:11px;padding:4px 8px;border-radius:99px;background:#00ff8822;color:#00ff88;font-weight:700}
+.day{margin-top:16px;padding:14px;background:#111;border-radius:12px;border:1px solid #222}
+.day b{color:#00ff88}.copy{float:right;background:#00ff88;color:#000;border:none;padding:6px 12px;border-radius:99px;font-weight:800;cursor:pointer;font-size:12px}
+.prompt{background:#000;padding:10px;border-radius:8px;margin-top:8px;font-size:13px;color:#aaa;white-space:pre-wrap;border:1px dashed #333}
+.hidden{display:none}
+</style></head><body>
+<div class="hero">
+<h1>THE <span>100K</span> BLUEPRINT</h1>
+<p style="margin-top:12px;color:#888">No Canva. No Money. Just Phone + AI. Pick a path. Hit $100K.</p>
+<a class="btn" href="#paths">CHOOSE YOUR PATH ↓</a>
+</div>
+<div id="paths" class="grid">
+<div class="card" onclick="openPath('A')">
+<span class="badge">PATH A • BEGINNER</span>
+<h2 style="margin-top:10px">FREELANCE HUSTLER</h2>
+<p style="color:#888;font-size:14px;margin-top:6px">$0 to $100 in 7 days. Sell a skill.</p>
+<div id="pathA" class="hidden">
+<div class="day"><button class="copy" onclick="copyP('p1')">COPY</button><b>DAY 1 - Niche</b><div class="prompt" id="p1">Act as a $10k/mo freelancer. I have $0, phone only. List 5 services I can sell in 24h with no skills except AI. Rank by easiest to sell on Instagram DMs. Give exact deliverable + price $30-$50.</div></div>
+<div class="day"><button class="copy" onclick="copyP('p2')">COPY</button><b>DAY 2 - Offer</b><div class="prompt" id="p2">Create my $49 offer: AI Instagram bios + 5 captions for small businesses. Write 1-page offer doc I can send on WhatsApp. Include what they get, turnaround 24h, proof idea.</div></div>
+<div class="day"><button class="copy" onclick="copyP('p3')">COPY</button><b>DAY 3 - DM Script</b><div class="prompt" id="p3">Write 3 short cold DM scripts (under 30 words) for local businesses on Instagram. No spam, friendly, with example of their bio rewritten. End with soft question.</div></div>
+<div class="day"><button class="copy" onclick="copyP('p4')">COPY</button><b>DAY 4-7 - Close</b><div class="prompt" id="p4">Give me a 4-day plan to close first 2 clients at $49 each. 20 DMs/day, follow up script, delivery template using ChatGPT. Goal $98.</div></div>
+</div>
+</div>
+<div class="card" onclick="openPath('B')">
+<span class="badge" style="background:#ff444422;color:#ff4444">PATH B • AUDIENCE</span>
+<h2 style="margin-top:10px">FACELESS YOUTUBE</h2>
+<p style="color:#888;font-size:14px;margin-top:6px">$0 to $1k/mo with AI videos.</p>
+<div id="pathB" class="hidden">
+<div class="day"><button class="copy" onclick="copyP('p5')">COPY</button><b>DAY 1 - Channel</b><div class="prompt" id="p5">Give me 10 faceless YouTube channel ideas that can be made with AI voice + stock clips. No face. Pick one with highest RPM for beginners.</div></div>
+<div class="day"><button class="copy" onclick="copyP('p6')">COPY</button><b>DAY 2 - Video</b><div class="prompt" id="p6">Write a 3-min script for my first video: '3 AI Side Hustles That Pay in 2026'. Hook first 5 sec, 3 parts, CTA. Ready for AI voiceover.</div></div>
+</div>
+</div>
+<div class="card" onclick="openPath('C')">
+<span class="badge">PATH C • BIG MONEY</span>
+<h2 style="margin-top:10px">AI AGENCY</h2>
+<p style="color:#888;font-size:14px;margin-top:6px">Sell to US businesses $500/mo</p>
+<div id="pathC" class="hidden">
+<div class="day"><button class="copy" onclick="copyP('p7')">COPY</button><b>AGENCY OFFER</b><div class="prompt" id="p7">Create my AI Agency offer: AI Customer Support Bot for Shopify stores. $500 setup + $99/mo. What it does, ROI pitch, 3 client niches to target in US.</div></div>
+</div>
+</div>
+</div>
+<div style="text-align:center;padding:30px;color:#555;font-size:12px">Built for phone hustlers • No Canva needed • © 2026 100K Blueprint</div>
+<script>
+function openPath(id){document.getElementById('path'+id).classList.toggle('hidden');}
+function copyP(id){var t=document.getElementById(id).innerText;navigator.clipboard.writeText(t);alert('Copied! Paste in ChatGPT');}
+</script>
+</body></html>
