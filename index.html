@@ -1,58 +1,77 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>100K BLUEPRINT</title>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lavish Salon | Nairobi</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{background:#000;color:#fff;font-family:system-ui,sans-serif;padding:20px}
-.hero{text-align:center;padding:40px 20px;border:1px solid #00ff88;border-radius:20px;background:linear-gradient(180deg,#0a1a12,#000)}
-h1{font-size:42px;color:#00ff88;letter-spacing:-2px}h1 span{color:#fff}
-.btn{display:inline-block;margin-top:20px;padding:14px 28px;background:#00ff88;color:#000;font-weight:900;border-radius:999px;text-decoration:none}
-.grid{display:grid;gap:16px;margin:30px 0}
-.card{border:1px solid #222;border-radius:16px;padding:20px;cursor:pointer;background:#0a0a0a}
-.card.active{border-color:#00ff88;background:#0f1f16}
-.badge{font-size:11px;padding:4px 8px;border-radius:99px;background:#00ff8822;color:#00ff88;font-weight:700}
-.day{margin-top:16px;padding:14px;background:#111;border-radius:12px;border:1px solid #222}
-.day b{color:#00ff88}.copy{float:right;background:#00ff88;color:#000;border:none;padding:6px 12px;border-radius:99px;font-weight:800;cursor:pointer;font-size:12px}
-.prompt{background:#000;padding:10px;border-radius:8px;margin-top:8px;font-size:13px;color:#aaa;white-space:pre-wrap;border:1px dashed #333}
-.hidden{display:none}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui;background:#fff8f5;color:#222;overflow-x:hidden}
+header{background:#111;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.logo{font-weight:900;font-size:24px;cursor:pointer}.logo span{color:#ff4d8d}header a{color:#fff;text-decoration:none;background:#ff4d8d;padding:9px 16px;border-radius:30px;font-weight:700;font-size:14px}
+.hero{padding:36px 16px;text-align:center;background:#ffe6ef}.hero h1{font-size:36px;line-height:1.05}.hero h1 span{color:#ff4d8d}.hero p{margin:10px auto;color:#555;font-size:15px}
+.btn{display:inline-block;background:#111;color:#fff;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:800;margin:5px;cursor:pointer;border:0;font-size:14px}.btn-pink{background:#ff4d8d}
+section{padding:22px 14px;max-width:1100px;margin:auto}
+/* ONLY FIX - BOXES */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border:1px solid #eee;border-radius:14px;padding:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05);min-height:130px;display:flex;flex-direction:column;justify-content:space-between}
+.card b{font-size:15px;line-height:1.2}.card p{font-size:12px;color:#666;margin:4px 0;line-height:1.3}
+.price{font-weight:900;color:#ff4d8d;font-size:15px}.tap{font-size:11px;color:#ff4d8d;font-weight:700;margin-top:6px}
+.emoji{font-size:28px;margin-bottom:6px}
+label{font-size:13px;font-weight:700;color:#555}input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0 10px 0;font-size:15px;background:#fff}
+footer{background:#111;color:#fff;padding:24px;text-align:center}
+.popup{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}.box{background:#fff;border-radius:18px;padding:20px;max-width:440px;width:100%;max-height:88vh;overflow:auto}
+.stars{font-size:32px;text-align:center}.stars span{cursor:pointer;padding:4px}
+.owner-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.owner-card{border:1px solid #eee;border-radius:12px;padding:12px;background:#fff8f5}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr;gap:16px}.hero h1{font-size:56px}.card{min-height:150px}.card b{font-size:17px}}
 </style></head><body>
-<div class="hero">
-<h1>THE <span>100K</span> BLUEPRINT</h1>
-<p style="margin-top:12px;color:#888">No Canva. No Money. Just Phone + AI. Pick a path. Hit $100K.</p>
-<a class="btn" href="#paths">CHOOSE YOUR PATH ↓</a>
-</div>
-<div id="paths" class="grid">
-<div class="card" onclick="openPath('A')">
-<span class="badge">PATH A • BEGINNER</span>
-<h2 style="margin-top:10px">FREELANCE HUSTLER</h2>
-<p style="color:#888;font-size:14px;margin-top:6px">$0 to $100 in 7 days. Sell a skill.</p>
-<div id="pathA" class="hidden">
-<div class="day"><button class="copy" onclick="copyP('p1')">COPY</button><b>DAY 1 - Niche</b><div class="prompt" id="p1">Act as a $10k/mo freelancer. I have $0, phone only. List 5 services I can sell in 24h with no skills except AI. Rank by easiest to sell on Instagram DMs. Give exact deliverable + price $30-$50.</div></div>
-<div class="day"><button class="copy" onclick="copyP('p2')">COPY</button><b>DAY 2 - Offer</b><div class="prompt" id="p2">Create my $49 offer: AI Instagram bios + 5 captions for small businesses. Write 1-page offer doc I can send on WhatsApp. Include what they get, turnaround 24h, proof idea.</div></div>
-<div class="day"><button class="copy" onclick="copyP('p3')">COPY</button><b>DAY 3 - DM Script</b><div class="prompt" id="p3">Write 3 short cold DM scripts (under 30 words) for local businesses on Instagram. No spam, friendly, with example of their bio rewritten. End with soft question.</div></div>
-<div class="day"><button class="copy" onclick="copyP('p4')">COPY</button><b>DAY 4-7 - Close</b><div class="prompt" id="p4">Give me a 4-day plan to close first 2 clients at $49 each. 20 DMs/day, follow up script, delivery template using ChatGPT. Goal $98.</div></div>
-</div>
-</div>
-<div class="card" onclick="openPath('B')">
-<span class="badge" style="background:#ff444422;color:#ff4444">PATH B • AUDIENCE</span>
-<h2 style="margin-top:10px">FACELESS YOUTUBE</h2>
-<p style="color:#888;font-size:14px;margin-top:6px">$0 to $1k/mo with AI videos.</p>
-<div id="pathB" class="hidden">
-<div class="day"><button class="copy" onclick="copyP('p5')">COPY</button><b>DAY 1 - Channel</b><div class="prompt" id="p5">Give me 10 faceless YouTube channel ideas that can be made with AI voice + stock clips. No face. Pick one with highest RPM for beginners.</div></div>
-<div class="day"><button class="copy" onclick="copyP('p6')">COPY</button><b>DAY 2 - Video</b><div class="prompt" id="p6">Write a 3-min script for my first video: '3 AI Side Hustles That Pay in 2026'. Hook first 5 sec, 3 parts, CTA. Ready for AI voiceover.</div></div>
-</div>
-</div>
-<div class="card" onclick="openPath('C')">
-<span class="badge">PATH C • BIG MONEY</span>
-<h2 style="margin-top:10px">AI AGENCY</h2>
-<p style="color:#888;font-size:14px;margin-top:6px">Sell to US businesses $500/mo</p>
-<div id="pathC" class="hidden">
-<div class="day"><button class="copy" onclick="copyP('p7')">COPY</button><b>AGENCY OFFER</b><div class="prompt" id="p7">Create my AI Agency offer: AI Customer Support Bot for Shopify stores. $500 setup + $99/mo. What it does, ROI pitch, 3 client niches to target in US.</div></div>
-</div>
-</div>
-</div>
-<div style="text-align:center;padding:30px;color:#555;font-size:12px">Built for phone hustlers • No Canva needed • © 2026 100K Blueprint</div>
+<header><div class="logo" id="secretLogo">LAVISH<span>.</span></div><a href="#book">Book Now</a></header>
+<div class="hero"><h1>Look Lavish.<br><span>Feel Lavish.</span></h1><p>Nairobi's most loved salon for braids, nails, makeup & wigs.</p>
+<a class="btn btn-pink" href="#book">Book Appointment</a><a class="btn" href="https://wa.me/254742672222">WhatsApp Us</a><p style="margin-top:8px;font-size:12px">0742 672 222 | Moi Avenue, Nairobi | Mon-Sat 8am-8pm</p></div>
+
+<section><h2 style="font-size:20px">Our Services 👇</h2><p style="color:#666;font-size:13px;margin:4px 0 12px">Tap any box to see details</p><div class="grid" id="serviceGrid"></div></section>
+
+<section id="book"><h2 style="font-size:20px">Book Appointment</h2><br>
+<label>Your Name</label><input id="name" placeholder="Your Name">
+<label>Your Phone</label><input id="phone" placeholder="0712345678">
+<label>Service</label><select id="service"></select>
+<label>Appointment Date</label><input id="date" type="date">
+<button class="btn btn-pink" style="width:100%" onclick="book()">Book on WhatsApp →</button></section>
+
+<section><h2 style="font-size:20px">What Clients Say ⭐ 4.9</h2><br><div class="grid">
+<div class="card" style="cursor:default"><p>⭐⭐⭐⭐⭐</p><p>"Best braids in Nairobi! Very neat."</p><b>- Mary</b></div>
+<div class="card" style="cursor:default"><p>⭐⭐⭐⭐⭐</p><p>"My wedding makeup was perfect."</p><b>- Faith</b></div></div>
+<button class="btn" onclick="openRate()">⭐ Rate Us</button></section>
+
+<footer><h3>LAVISH<span style="color:#ff4d8d">.</span></h3><p style="font-size:13px">Moi Avenue, Nairobi | 0742 672 222</p><p style="font-size:11px;color:#888;margin-top:8px">© 2026 Lavish Salon</p></footer>
+
+<div class="popup" id="detailPopup"><div class="box"><div id="dEmoji" style="font-size:40px"></div><h2 id="dName"></h2><p id="dDesc" style="color:#666;margin:8px 0"></p><div id="dPrice" style="font-size:22px;font-weight:900;color:#ff4d8d"></div><p style="margin:10px 0;font-size:13px">⏱ 1-2 Hours • 💧 Wash Included • 💳 M-Pesa Accepted<br>📍 Moi Avenue, Nairobi</p><button class="btn btn-pink" style="width:100%" onclick="bookFromDetail()">Book This →</button><button class="btn" style="width:100%;background:#eee;color:#222" onclick="closePop('detailPopup')">Close</button></div></div>
+<div class="popup" id="loginPopup"><div class="box"><h2>Owner Access</h2><input id="pinInput" type="password" placeholder="Enter PIN"><button class="btn btn-pink" style="width:100%" onclick="checkPin()">Unlock</button><button class="btn" style="width:100%;background:#eee;color:#222" onclick="closePop('loginPopup')">Cancel</button></div></div>
+<div class="popup" id="ownerPopup"><div class="box"><h2>Catalog Editor</h2><p style="color:#666;font-size:13px">Only you see this.</p><div id="ownerList" class="owner-grid" style="margin-top:10px"></div><hr style="margin:14px 0"><h3>Add New Service</h3><label>Name</label><input id="newName" placeholder="e.g. Boho Braids"><label>Price</label><input id="newPrice" type="number" placeholder="2000"><label>Description</label><input id="newDesc" placeholder="e.g. Trendy, lasts 4 weeks"><button class="btn btn-pink" style="width:100%" onclick="addService()">+ Add Service</button><button class="btn" style="width:100%;background:#eee;color:#222" onclick="closePop('ownerPopup')">Done</button></div></div>
+<div class="popup" id="ratePopup"><div class="box"><h2>⭐ Rate Lavish</h2><div class="stars" id="starRow"><span onclick="setStar(1)">☆</span><span onclick="setStar(2)">☆</span><span onclick="setStar(3)">☆</span><span onclick="setStar(4)">☆</span><span onclick="setStar(5)">☆</span></div><p id="starText" style="text-align:center;font-weight:700">Tap a star</p><textarea id="reviewText" placeholder="What did you love?"></textarea><button class="btn btn-pink" style="width:100%" onclick="sendRating()">Send Rating →</button><button class="btn" style="width:100%;background:#eee;color:#222" onclick="closePop('ratePopup')">Later</button></div></div>
+
 <script>
-function openPath(id){document.getElementById('path'+id).classList.toggle('hidden');}
-function copyP(id){var t=document.getElementById(id).innerText;navigator.clipboard.writeText(t);alert('Copied! Paste in ChatGPT');}
-</script>
-</body></html>
+var defaultServices=[
+{name:"Knotless Braids",price:1500,emoji:"💇‍♀️",desc:"Neat, painless, lasts 4-6 weeks. Wash + blowout included."},
+{name:"Wig Install",price:1200,emoji:"👱‍♀️",desc:"Frontal, Closure, Revamp. Melted lace, no lifting."},
+{name:"Nails",price:800,emoji:"💅",desc:"Acrylics, Gel, Stick-ons + Nail Art."},
+{name:"Makeup + Lashes",price:1500,emoji:"💄",desc:"Soft glam, Bridal, Full glam. Waterproof."},
+{name:"Silk Press",price:1000,emoji:"✨",desc:"Wash, Treatment, Blowout. Silky straight."},
+{name:"Bridal Package",price:8000,emoji:"👰",desc:"Hair + Makeup + Nails. Trial included."}];
+var services=JSON.parse(localStorage.getItem('lavishServices')||'null')||defaultServices;
+var currentService=null;var myStars=0;var tapCount=0;var lastTap=0;
+function save(){localStorage.setItem('lavishServices',JSON.stringify(services));}
+function render(){var g=document.getElementById('serviceGrid');g.innerHTML='';var sel=document.getElementById('service');sel.innerHTML='';services.forEach(function(s,i){g.innerHTML+='<div class="card" onclick="openDetail('+i+')"><div><div class="emoji">'+(s.emoji||'💇‍♀️')+'</div><b>'+s.name+'</b><p>'+s.desc+'</p></div><div><div class="price">KSh '+s.price.toLocaleString()+'</div><div class="tap">Tap to view →</div></div></div>';sel.innerHTML+='<option>'+s.name+' - KSh '+s.price+'</option>';});}
+function openDetail(i){currentService=services[i];document.getElementById('dEmoji').innerText=currentService.emoji||'💇‍♀️';document.getElementById('dName').innerText=currentService.name;document.getElementById('dDesc').innerText=currentService.desc;document.getElementById('dPrice').innerText='KSh '+currentService.price.toLocaleString();document.getElementById('detailPopup').style.display='flex';}
+function bookFromDetail(){closePop('detailPopup');document.getElementById('service').value=currentService.name+' - KSh '+currentService.price;document.getElementById('book').scrollIntoView({behavior:'smooth'});}
+function closePop(id){document.getElementById(id).style.display='none';}
+document.getElementById('secretLogo').addEventListener('click',function(){var now=Date.now();if(now-lastTap>1500){tapCount=0;}tapCount++;lastTap=now;if(tapCount>=5){tapCount=0;document.getElementById('loginPopup').style.display='flex';}});
+if(window.location.search.includes('admin')){setTimeout(function(){document.getElementById('loginPopup').style.display='flex';},500);}
+function checkPin(){if(document.getElementById('pinInput').value==='2222'){closePop('loginPopup');openOwner();}else{alert('Wrong PIN');}}
+function openOwner(){var l=document.getElementById('ownerList');l.innerHTML='';services.forEach(function(s,i){l.innerHTML+='<div class="owner-card"><b>'+s.name+' - KSh '+s.price+'</b><input value="'+s.name+'" id="n'+i+'"><input type="number" value="'+s.price+'" id="p'+i+'"><div style="display:flex;gap:8px"><button onclick="saveEdit('+i+')" style="flex:1;background:#111;color:#fff;padding:10px;border-radius:8px;border:0">Save</button><button onclick="delService('+i+')" style="flex:1;background:#ff4d8d;color:#fff;padding:10px;border-radius:8px;border:0">Delete</button></div></div>';});document.getElementById('ownerPopup').style.display='flex';}
+function saveEdit(i){services[i].name=document.getElementById('n'+i).value;services[i].price=parseInt(document.getElementById('p'+i).value);save();render();openOwner();}
+function delService(i){if(confirm('Delete '+services[i].name+'?')){services.splice(i,1);save();render();openOwner();}}
+function addService(){var n=document.getElementById('newName').value;var p=document.getElementById('newPrice').value;var d=document.getElementById('newDesc').value;if(!n||!p){alert('Add name and price');return;}services.push({name:n,price:parseInt(p),desc:d||'New service',emoji:'✨'});save();render();openOwner();document.getElementById('newName').value='';document.getElementById('newPrice').value='';document.getElementById('newDesc').value='';}
+function book(){var m="Hi Lavish! I want to book: "+document.getElementById('service').value+" | Name: "+document.getElementById('name').value+" | Phone: "+document.getElementById('phone').value+" | Date: "+document.getElementById('date').value;window.open("https://wa.me/254742672222?text="+encodeURIComponent(m));setTimeout(openRate,2000);}
+function openRate(){document.getElementById('ratePopup').style.display='flex';}
+function setStar(n){myStars=n;document.getElementById('starText').innerText=n+" / 5 Stars - Thank you!";var s=document.getElementById('starRow').children;for(var i=0;i<5;i++){s[i].innerText=i<n?"★":"☆";s[i].style.color=i<n?"#ff4d8d":"#222";}}
+function sendRating(){var m="⭐ NEW RATING: "+myStars+" / 5 | Review: "+(document.getElementById('reviewText').value||"No comment");window.open("https://wa.me/254742672222?text="+encodeURIComponent(m));closePop('ratePopup');}
+setTimeout(openRate,30000);render();
+</script></body></html>
